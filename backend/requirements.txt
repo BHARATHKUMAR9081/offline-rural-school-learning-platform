@@ -1,0 +1,7 @@
+echo "fastapi==0.111.0
+uvicorn==0.23.2
+sentence-transformers==2.2.2
+torch==2.2.0
+transformers==4.40.0
+chromadb==0.4.4
+PyMuPDF==1.23.1" > requirements.txt

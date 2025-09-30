@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* base */
+:root{
+  --neon1: #7c3aed;   /* purple */
+  --neon2: #06b6d4;   /* teal */
+  --neon3: #ec4899;   /* pink */
+  --glass: rgba(255,255,255,0.12);
+}
+
+/* body */
+body {
+  @apply antialiased bg-[#070724] text-slate-100;
+  background-image: radial-gradient( circle at 10% 10%, rgba(124,58,237,0.10), transparent 8%),
+                    radial-gradient( circle at 90% 80%, rgba(236,72,153,0.08), transparent 8%);
+}
+
+/* neon-card utility */
+.neon-card {
+  background: linear-gradient( 135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02) );
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  backdrop-filter: blur(8px);
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s, border-color .28s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* glow on hover */
+.neon-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(34,197,94,0.08), 0 20px 80px rgba(99,102,241,0.06);
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* inner neon stroke */
+.neon-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(124,58,237,0.35), rgba(6,182,212,0.25), rgba(236,72,153,0.25));
+  filter: blur(16px);
+  opacity: 0;
+  transition: opacity .28s;
+  mix-blend-mode: screen;
+}
+.neon-card:hover::after { opacity: 1; }
+
+/* button neon */
+.btn-neon {
+  background: linear-gradient(90deg, rgba(124,58,237,0.9), rgba(236,72,153,0.9));
+  color: white;
+  box-shadow: 0 10px 30px rgba(124,58,237,0.18);
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #eee;
+}
+
+/* chat bubbles */
+.chat-student { background: linear-gradient(90deg,#111827,#0f172a); color:#d1fae5; }
+.chat-llm { background: rgba(255,255,255,0.04); color:#e6edf3; border:1px solid rgba(255,255,255,0.02); }
+
+/* file input visually hidden */
+input[type="file"].hidden-file { display:none; }
+
+/* small helpers */
+.small-muted { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
